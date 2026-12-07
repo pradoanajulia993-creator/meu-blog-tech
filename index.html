@@ -1,45 +1,105 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Meu blog tech</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu blog tech</title>
 
-                <style>
-                        header {
-                                    background-color: #183C63;
-                                                color: #FFFFFF;
-                                                            text-align: center;
-                                                                        max-width: 800px;
-                                                                                    margin: 0 auto;
-                                                                                                padding: 16px;
-                                                                                                        }
+    <style>
+        header {
+            background-color: #183C63;
+            color: white;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
 
-                                                                                                                main {
-                                                                                                                            max-width: 800px;
-                                                                                                                                        margin: 0 auto;
-                                                                                                                                                    padding: 16px;
-                                                                                                                                                            }
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
 
-                                                                                                                                                                    img {
-                                                                                                                                                                                width: 80px;
-                                                                                                                                                                                            height: 80px;
-                                                                                                                                                                                                    }
-                                                                                                                                                                                                        </style>
-                                                                                                                                                                                                        </head>
+        article {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
 
-                                                                                                                                                                                                        <body>
-                                                                                                                                                                                                            <header>
-                                                                                                                                                                                                                    <h1>Meu blog tech</h1>
-                                                                                                                                                                                                                            <p>Vou compartilhar conhecimentos sobre tecnologia e programação.</p>
-                                                                                                                                                                                                                                </header>
+        img {
+            width: 80px;
+            height: 80px;
+        }
 
-                                                                                                                                                                                                                                    <main>
-                                                                                                                                                                                                                                            <img src="imagem-blog.png" alt="Livro aberto com elementos digitais representando tecnologia e educação.">
+        .artigo-autor {
+            color: #555555;
+        }
 
-                                                                                                                                                                                                                                                    <h2>Meu primeiro post</h2>
-                                                                                                                                                                                                                                                            <p>Por: Ana Júlia Prado</p>
-                                                                                                                                                                                                                                                                    <p>Bem-vindos ao meu blog! Aqui vou compartilhar conhecimentos sobre tecnologia e programação.</p>
-                                                                                                                                                                                                                                                                        </main>
-                                                                                                                                                                                                                                                                        </body>
-                                                                                                                                                                                                                                                                        </html>
+        button {
+            cursor: pointer;
+            padding: 6px 10px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Meu blog tech</h1>
+        <p>Vou compartilhar conhecimentos sobre tecnologia e programação.</p>
+    </header>
+
+    <main>
+        <article>
+            <img src="imagem-blog.png" alt="Imagem sobre tecnologia">
+
+            <div>
+                <h2>Meu primeiro post</h2>
+                <p class="artigo-autor">Por: Ana Júlia Prado</p>
+                <p>Boas-vindas ao meu blog! Aqui vou compartilhar dicas de programação e curiosidades da área de tecnologia.</p>
+
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+
+        <article>
+            <img src="imagem-blog.png" alt="Imagem sobre tecnologia">
+
+            <div>
+                <h2>Meu segundo post</h2>
+                <p class="artigo-autor">Por: Ana Júlia Prado</p>
+                <p>Hoje vamos conhecer um pouco mais sobre o mundo da programação e sua importância na tecnologia.</p>
+
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        let botoes = document.querySelectorAll("button");
+
+        botoes.forEach(function(botao) {
+            let curtiu = false;
+
+            botao.addEventListener("click", botaoClicado);
+
+            function botaoClicado() {
+                let texto = botao.querySelector("span");
+
+                if (curtiu === false) {
+                    texto.textContent++;
+                    curtiu = true;
+                } else {
+                    texto.textContent--;
+                    curtiu = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
